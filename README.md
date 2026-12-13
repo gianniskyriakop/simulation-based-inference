@@ -58,11 +58,3 @@ python -m jupyter lab
 On Windows PowerShell, activate the environment with `.\.venv\Scripts\Activate.ps1`. For a CPU-only PyTorch installation on Linux or Windows, run `python -m pip install torch==2.8.0 --index-url https://download.pytorch.org/whl/cpu` before installing the requirements.
 
 Open a notebook and select **Run All Cells**. Each run retrains its models and refreshes the corresponding PNG in [figures](figures/). Save the notebook to retain the inline plots. The code fixes random seeds and limits PyTorch to one CPU thread. Small numerical differences across systems can change the early-stopping epoch and the estimates.
-
-## Methods and attribution
-
-This project reimplements the regression and waveform experiments from [katetheod's Simulation-Based Inference with Normalizing Flows](https://github.com/katetheod/simulation-based-inference-normalizing-flows/tree/13331bd9b43494b67a85ec63b452c510147a56ec), under the [MIT license](LICENSE). The new implementation gives each simulated line independent noise, matches the bounded prior across methods, checks waveform residuals with local refinement and adds the paired noise-shift study. All figures come from the runs saved here.
-
-- [sbi](https://github.com/sbi-dev/sbi) and [Zuko](https://github.com/probabilists/zuko) implement neural posterior estimation and conditional masked autoregressive flows.
-- [PyMC](https://github.com/pymc-devs/pymc) and [ArviZ](https://github.com/arviz-devs/arviz) provide sampling and chain diagnostics.
-- [Masked Autoregressive Flow for Density Estimation](https://arxiv.org/abs/1705.07057) explains the density estimator used in the notebooks.
